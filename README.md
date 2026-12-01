@@ -44,5 +44,7 @@ This file archive preserves exact JSONL bytes; it does not provide hosted SQL.
 An earlier partial SQL copy remains at
 [DoltHub](https://www.dolthub.com/repositories/chenditc/pm-hf-mm-archive).
 
-Each shard is uploaded, independently downloaded, decompressed and checked
-against every original file hash before corresponding local sources are retired.
+Each shard is fully decompressed locally and checked against every original file
+hash. After upload, GitHub's release-asset SHA-256 and size must match the exact
+verified compressed file before corresponding local sources are retired. If the
+server does not supply a digest, full download and reconstruction is required.
