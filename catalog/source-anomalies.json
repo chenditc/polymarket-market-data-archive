@@ -1,0 +1,38 @@
+[
+  {
+    "file_id": 5541,
+    "path": "normalized/price_changes/2026-06-24/21.jsonl",
+    "source_line": 23217,
+    "kind": "nul_padding",
+    "line_bytes": 768,
+    "padding_bytes": 768,
+    "asset": "part-0229-price_changes-1eaa4132e2a6.tar.zst"
+  },
+  {
+    "file_id": 7149,
+    "path": "normalized/price_changes/2026-08-31/05.jsonl",
+    "source_line": 2301,
+    "kind": "nul_prefix",
+    "line_bytes": 1729,
+    "padding_bytes": 1126,
+    "asset": "part-0263-price_changes-35ccffd763b6.tar.zst"
+  },
+  {
+    "file_id": 13062,
+    "path": "raw/ws/2026-06-24/21.jsonl",
+    "source_line": 12807,
+    "kind": "nul_padding",
+    "line_bytes": 3148,
+    "padding_bytes": 3148,
+    "asset": "part-0278-raw_ws-7dee579dd472.tar.zst"
+  },
+  {
+    "file_id": 14672,
+    "path": "raw/ws/2026-08-31/05.jsonl",
+    "source_line": 1561,
+    "kind": "nul_prefix",
+    "line_bytes": 3836,
+    "padding_bytes": 869,
+    "asset": "part-0323-raw_ws-8834d41be3fa.tar.zst"
+  }
+]

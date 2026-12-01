@@ -1,0 +1,99 @@
+{
+  "snapshot": "snapshot-2026-10-07",
+  "status": "complete",
+  "repository": "chenditc/polymarket-market-data-archive",
+  "release_url": "https://github.com/chenditc/polymarket-market-data-archive/releases/tag/snapshot-2026-10-07",
+  "recording_date_range_utc": [
+    "2026-06-13",
+    "2026-10-07"
+  ],
+  "observed_dates": 111,
+  "completed_at_utc": "2026-12-01T09:02:31.429953+00:00",
+  "files": 15421,
+  "source_lines": 383970292,
+  "source_bytes": 329501231170,
+  "compressed_bytes": 13979951040,
+  "shards": 330,
+  "manifest_sha256": "16880daa54112d31aab3595a7a195c6ee47120bde2904e2c7068c4c33078d2dc",
+  "verification": {
+    "method": "local_full_restore_and_github_asset_sha256",
+    "last_audited_at_utc": "2026-12-01T09:44:39.539265+00:00",
+    "all_shard_digests_match": true,
+    "final_manifest_and_checksum_list_match": true,
+    "source_inventory_coverage": "complete"
+  },
+  "datasets": {
+    "markets": {
+      "files": 107,
+      "lines": 335168,
+      "bytes": 431295523,
+      "first": "2026-06-13",
+      "last": "2026-10-07",
+      "parts": 2
+    },
+    "tokens": {
+      "files": 107,
+      "lines": 670336,
+      "bytes": 525048326,
+      "first": "2026-06-13",
+      "last": "2026-10-07",
+      "parts": 2
+    },
+    "bba_1s": {
+      "files": 2529,
+      "lines": 211473404,
+      "bytes": 167707444144,
+      "first": "2026-06-13",
+      "last": "2026-10-07",
+      "parts": 164
+    },
+    "book_state": {
+      "files": 2525,
+      "lines": 2515746,
+      "bytes": 2493720730,
+      "first": "2026-06-13",
+      "last": "2026-10-07",
+      "parts": 3
+    },
+    "price_changes": {
+      "files": 2522,
+      "lines": 107363367,
+      "bytes": 65703960179,
+      "first": "2026-06-13",
+      "last": "2026-10-07",
+      "parts": 65
+    },
+    "trades": {
+      "files": 2482,
+      "lines": 689432,
+      "bytes": 493204185,
+      "first": "2026-06-13",
+      "last": "2026-10-07",
+      "parts": 2
+    },
+    "rest_books": {
+      "files": 2517,
+      "lines": 913464,
+      "bytes": 4929134810,
+      "first": "2026-06-13",
+      "last": "2026-10-07",
+      "parts": 6
+    },
+    "raw_ws": {
+      "files": 2525,
+      "lines": 59981681,
+      "bytes": 86285150537,
+      "first": "2026-06-13",
+      "last": "2026-10-07",
+      "parts": 84
+    },
+    "universe": {
+      "files": 107,
+      "lines": 27694,
+      "bytes": 932272736,
+      "first": "2026-06-13",
+      "last": "2026-10-07",
+      "parts": 2
+    }
+  }
+}

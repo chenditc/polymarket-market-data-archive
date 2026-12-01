@@ -1,50 +1,60 @@
-# Polymarket public market-data archive
+# Polymarket 公开市场数据归档
 
-Lossless files from a frozen inventory of **15,421 public market-data files,
-329,501,231,170 original bytes**, covering portions of June 13–October 7, 2026 UTC.
+**已完整归档并校验。** 此仓库保存数据说明、完整目录、校验清单和恢复工具；
+原始数据的压缩分片保存在 [GitHub Release](https://github.com/chenditc/polymarket-market-data-archive/releases/tag/snapshot-2026-10-07)。
 
-**Archive migration is complete.** Download available shards from the
-[snapshot release](https://github.com/chenditc/polymarket-market-data-archive/releases/tag/snapshot-2026-10-07).
-Complete coverage is established only when the final `manifest.json` and
-`SHA256SUMS` are published. Each available shard also contains its own manifest.
+| 项目 | 数值 |
+| --- | --- |
+| 快照 | `snapshot-2026-10-07` |
+| 原始录制范围（UTC） | 2026-06-13 至 2026-10-07，覆盖不连续 |
+| 有文件的日期 | 111 天；逐类型、逐日情况见覆盖目录 |
+| 原文件 | 15,421 个 JSONL 文件 |
+| 原始行数 | 383,970,292 行，含重复记录及异常填充 |
+| 原始大小 | 329,501,231,170 字节（329.50 GB） |
+| 压缩归档 | 330 个独立 `.tar.zst` 分片，共 13,979,951,040 字节（13.98 GB） |
+| 归档完成时间 | 2026-12-01 17:02:31（UTC+8） |
+| 校验 | 逐文件本地还原校验＋GitHub 整个分片的 SHA-256 核对 |
 
-## Contents
+## 数据目录
 
-- `normalized/bba_1s`: per-token one-second best-bid/ask snapshots.
-- `normalized/book_state`: order-book summaries.
-- `normalized/price_changes`: aggregate price-level updates.
-- `normalized/trades`: observed public trade events.
-- `raw/ws`, `raw/rest_books`: public websocket and REST book observations.
-- `metadata/markets`, `metadata/tokens`, `universe`: metadata and recorded universe.
+| 数据类型 | 颗粒度/内容 | 文件数 | 原始行数 | 原始 GB |
+| --- | --- | ---: | ---: | ---: |
+| `bba_1s` | 订阅 outcome token 的一秒一条最优买卖报价快照 | 2,529 | 211,473,404 | 167.707 |
+| `book_state` | 订单簿更新时的盘口摘要 | 2,525 | 2,515,746 | 2.494 |
+| `price_changes` | 聚合价格档位变动事件 | 2,522 | 107,363,367 | 65.704 |
+| `trades` | 公开 websocket 中观察到的成交/last_trade_price 事件 | 2,482 | 689,432 | 0.493 |
+| `raw_ws` | 原始公开市场 websocket 消息 | 2,525 | 59,981,681 | 86.285 |
+| `rest_books` | 公开 REST 订单簿响应 | 2,517 | 913,464 | 4.929 |
+| `markets` | 市场元数据快照 | 107 | 335,168 | 0.431 |
+| `tokens` | outcome token 元数据及映射 | 107 | 670,336 | 0.525 |
+| `universe` | 当时订阅的市场集合快照 | 107 | 27,694 | 0.932 |
 
-Coverage is incomplete and the subscribed universe changes over time. Quotes can
-be stale; inspect `is_stale` and `book_age_ms`. Infrastructure logs, configuration,
-credentials, private trading/account information and research outputs are excluded.
-Four historical source lines contain NUL padding; every original byte is retained.
-No new license over upstream data or ownership of upstream data is asserted.
+GB 按 10⁹ 字节计算。行数不是唯一市场事件数；所有原始重复记录均保留。
 
-## Download and restore
+## 查找和取用
 
-Each `.tar.zst` shard is independent and contains original relative paths plus
-`MANIFEST.json` (SHA-256, byte and line counts for each file). Use a separate
-directory per shard to keep its manifest. For example:
+- [完整文件清单](catalog/manifest.json)：每个原文件的路径、日期、数据类型、字节数、行数、SHA-256 和所在分片。
+- [分片下载索引](catalog/shards.csv)：330 个分片的直接下载链接、大小和校验值。
+- [数据类型统计](catalog/datasets.csv) / [逐日覆盖情况](catalog/daily-coverage.csv)：按日期和类型选择数据，零值表示该日没有相应文件。
+- [分片 SHA256SUMS](catalog/SHA256SUMS)：与 Release 中的校验列表一致。
+- [快照及校验摘要](catalog/snapshot.json)：完成状态、精确统计和完整清单的 SHA-256。
+- [下载、解压及恢复说明](docs/RESTORE.md) / [逐文件校验工具](tools/verify_files.py)。
 
-```sh
-gh release download snapshot-2026-10-07 \
-  --repo chenditc/polymarket-market-data-archive --pattern '*.tar.zst'
-gh release download snapshot-2026-10-07 \
-  --repo chenditc/polymarket-market-data-archive --pattern SHA256SUMS
-sha256sum -c SHA256SUMS
-mkdir shard-0001
-tar --zstd -xf part-0001-*.tar.zst -C shard-0001
-```
+通常先按 `dataset`、`date` 在清单中找到 `asset`，再下载对应分片。
+每片都自带 `MANIFEST.json`，可以单独解压和校验。完整清单同时作为 Release 附件发布。
 
-The final `manifest.json` maps every original path to its downloadable shard.
-This file archive preserves exact JSONL bytes; it does not provide hosted SQL.
-An earlier partial SQL copy remains at
-[DoltHub](https://www.dolthub.com/repositories/chenditc/pm-hf-mm-archive).
+## 数据边界
 
-Each shard is fully decompressed locally and checked against every original file
-hash. After upload, GitHub's release-asset SHA-256 and size must match the exact
-verified compressed file before corresponding local sources are retired. If the
-server does not supply a digest, full download and reconstruction is required.
+这份快照来自公开市场频道、公开 REST 订单簿及市场元数据，不包含账户、个人交易、
+认证配置、进程日志或私有策略研究输出。订阅的市场集合随时间变化，并非全站所有市场。
+
+录制有中断、缺口和可能沿用旧值的报价；使用前检查 `is_stale`、`book_age_ms` 及原始字段。
+一秒快照的记录频率不等于报价每秒都刷新；成交消息也不保证覆盖全市场的每一笔交易。
+目前整个日期范围内无文件的日期是 2026-09-25、09-26、09-27、10-01、10-02、10-04；
+其他日期也可能缺少部分小时或类型，见逐日覆盖目录。
+
+四处已知 NUL 填充原样保留，具体位置见 [异常记录](catalog/source-anomalies.json)。
+没有对上游数据声明新的所有权或新增许可。
+
+本仓库提供可恢复的原文件归档。此前上传的部分 SQL 数据仍可在
+[DoltHub](https://www.dolthub.com/repositories/chenditc/pm-hf-mm-archive) 查询；完整覆盖以本仓库快照为准。
