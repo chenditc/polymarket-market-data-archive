@@ -3,7 +3,7 @@
 Lossless files from a frozen inventory of **15,421 public market-data files,
 329,501,231,170 original bytes**, covering portions of June 13–October 7, 2026 UTC.
 
-**Archive migration is in progress.** Download available shards from the
+**Archive migration is complete.** Download available shards from the
 [snapshot release](https://github.com/chenditc/polymarket-market-data-archive/releases/tag/snapshot-2026-10-07).
 Complete coverage is established only when the final `manifest.json` and
 `SHA256SUMS` are published. Each available shard also contains its own manifest.
